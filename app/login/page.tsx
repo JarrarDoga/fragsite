@@ -1,114 +1,61 @@
 'use client';
 
-import { createClient } from '@/lib/supabase/client';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { AuthForm } from '@/components/AuthForm';
 import { motion } from 'framer-motion';
 
 export default function LoginPage() {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const router = useRouter();
-    const supabase = createClient();
-
-    const handleLogin = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setLoading(true);
-        setError(null);
-
-        const { error } = await supabase.auth.signInWithPassword({
-            email,
-            password,
-        });
-
-        if (error) {
-            // If user doesn't exist, try to sign up
-            const { error: signUpError } = await supabase.auth.signUp({
-                email,
-                password,
-            });
-
-            if (signUpError) {
-                setError(error.message);
-                setLoading(false);
-            } else {
-                // If signup success (and no email confirmation required setting)
-                router.push('/dashboard');
-                router.refresh();
-            }
-        } else {
-            router.push('/dashboard');
-            router.refresh();
-        }
-    };
-
     return (
-        <div className="flex min-h-screen items-center justify-center p-4 bg-background">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="w-full max-w-md space-y-8 glass-card"
-            >
-                <div className="text-center">
-                    <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">
-                        Welcome Back
-                    </h2>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                        Sign in to access your digital olfactory collection.
-                    </p>
+        <div className="min-h-screen grid lg:grid-cols-2">
+            {/* Visual Side (Hidden on mobile) */}
+            <div className="hidden lg:block relative overflow-hidden bg-black">
+                <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/40 to-black/80 z-10" />
+                {/* Abstract animated background elements */}
+                <div className="absolute inset-0 z-0">
+                    <motion.div
+                        animate={{ scale: [1, 1.2, 1], rotate: [0, 5, -5, 0] }}
+                        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                        className="absolute top-[-10%] left-[-10%] w-[120%] h-[120%] bg-[radial-gradient(circle_at_50%_50%,rgba(79,70,229,0.2),transparent_70%)]"
+                    />
+                    <motion.div
+                        animate={{ opacity: [0.3, 0.6, 0.3] }}
+                        transition={{ duration: 5, repeat: Infinity }}
+                        className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1615634260167-c8cdede054de?q=80&w=2574&auto=format&fit=crop')] bg-cover bg-center opacity-40 mix-blend-overlay"
+                    />
                 </div>
 
-                <form className="mt-8 space-y-6" onSubmit={handleLogin}>
-                    <div className="space-y-4">
-                        <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-foreground">
-                                Email address
-                            </label>
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                autoComplete="email"
-                                required
-                                className="mt-1 block w-full rounded-md border border-input bg-background/50 px-3 py-2 text-foreground shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                            />
+                <div className="relative z-20 h-full flex flex-col justify-between p-12">
+                    <div className="flex items-center gap-2">
+                        <div className="h-8 w-8 rounded-full bg-indigo-500/20 border border-indigo-500/50 flex items-center justify-center">
+                            <span className="text-indigo-400 font-bold">F</span>
                         </div>
-                        <div>
-                            <label htmlFor="password" className="block text-sm font-medium text-foreground">
-                                Password
-                            </label>
-                            <input
-                                id="password"
-                                name="password"
-                                type="password"
-                                autoComplete="current-password"
-                                required
-                                className="mt-1 block w-full rounded-md border border-input bg-background/50 px-3 py-2 text-foreground shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                            />
-                        </div>
+                        <span className="text-xl font-bold tracking-tight text-white">Fragrance Vibe Matcher</span>
                     </div>
 
-                    {error && (
-                        <div className="text-red-400 text-sm text-center">
-                            {error}
-                        </div>
-                    )}
+                    <div className="space-y-6 max-w-lg">
+                        <h1 className="text-4xl font-bold text-white leading-tight">
+                            Discover scents that match your <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">soul</span>.
+                        </h1>
+                        <p className="text-lg text-gray-400">
+                            Join thousands of others organizing their collection and finding hidden gems with AI.
+                        </p>
+                    </div>
 
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="flex w-full justify-center rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 transition-all"
-                    >
-                        {loading ? 'Authenticating...' : 'Sign In / Sign Up'}
-                    </button>
-                </form>
-            </motion.div>
+                    <div className="flex gap-4 text-sm text-gray-500">
+                        <span>© 2026 FragSite</span>
+                        <span>Privacy</span>
+                        <span>Terms</span>
+                    </div>
+                </div>
+            </div>
+
+            {/* Form Side */}
+            <div className="flex items-center justify-center p-8 bg-black border-l border-white/5 relative">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-900/20 via-black to-black pointer-events-none" />
+
+                <div className="w-full max-w-sm relative z-10">
+                    <AuthForm />
+                </div>
+            </div>
         </div>
     );
 }

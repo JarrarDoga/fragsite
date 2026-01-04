@@ -53,7 +53,6 @@ export default function Dashboard() {
                     <RecommendationEngine />
 
                     <div>
-                        <h2 className="text-xl font-semibold mb-6 text-foreground/80">My Fragrances</h2>
                         <CollectionGrid />
                     </div>
                 </div>

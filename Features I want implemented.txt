@@ -2,7 +2,7 @@ Features I want implemented
 
 - Option to remove from collection, just a simple minimal trash icon or something
 - When it recommends a fragrance, it usually recommends 3, I want the option to be able to click on any and be able to say, I own this, and it runs the same prompt of describe the vibe again and stuff and adds to the database
-- When adding a fragrance, add a rating of using a scale, rating or whatever and use that rating as a correlation score or whatever to basically factor in when recommending a fragrance in the future
+- When adding a fragrance, add a rating by using a scale, rating or whatever and use that rating as a correlation score or whatever to basically factor in when recommending a fragrance in the future
 
 
 UI & Website Updates
@@ -18,3 +18,6 @@ Research
 (Trapezoid43!) (test account pass)
 
 Deploy it eventually !~! :)
+
+Current Issues |> 
+Google Auth Problem preventing "Continue with Google"

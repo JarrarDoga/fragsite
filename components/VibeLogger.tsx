@@ -16,6 +16,7 @@ interface NoteMapping {
 export function VibeLogger() {
     const [fragranceName, setFragranceName] = useState('');
     const [description, setDescription] = useState('');
+    const [rating, setRating] = useState(7); // Default to 7
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [saveSuccess, setSaveSuccess] = useState(false);
@@ -43,7 +44,7 @@ export function VibeLogger() {
         if (!result || !fragranceName) return;
         setIsSaving(true);
 
-        const response = await saveFragranceToCollection(fragranceName, description, result.notes);
+        const response = await saveFragranceToCollection(fragranceName, description, result.notes, rating);
 
         if (response.success) {
             setSaveSuccess(true);
@@ -135,6 +136,23 @@ export function VibeLogger() {
                                     </div>
                                 </div>
                             ))}
+                        </div>
+
+                        <div className="mb-6 space-y-2">
+                            <label className="block text-sm font-medium text-muted-foreground">Rate this fragrance (1-10)</label>
+                            <input
+                                type="range"
+                                min="1"
+                                max="10"
+                                value={rating}
+                                onChange={(e) => setRating(Number(e.target.value))}
+                                className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-purple-500"
+                            />
+                            <div className="flex justify-between text-xs text-muted-foreground px-1">
+                                <span>Dislike (1)</span>
+                                <span className="text-white font-bold">{rating}</span>
+                                <span>Love (10)</span>
+                            </div>
                         </div>
 
                         <button

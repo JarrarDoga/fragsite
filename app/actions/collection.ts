@@ -12,7 +12,8 @@ interface NoteMapping {
 export async function saveFragranceToCollection(
     fragranceName: string,
     description: string,
-    notes: NoteMapping[]
+    notes: NoteMapping[],
+    rating: number = 10 // Default to 10 if not provided (e.g. quick add)
 ) {
     const supabase = await createClient();
 
@@ -78,6 +79,7 @@ export async function saveFragranceToCollection(
                 fragrance_id: fragranceId,
                 user_description: description,
                 user_vibe_tags: notes.map(n => n.keyword),
+                rating: rating
             }, { onConflict: 'user_id, fragrance_id' });
 
         if (collectError) {
@@ -86,11 +88,15 @@ export async function saveFragranceToCollection(
         }
 
         // 4. Update Personal Vibe Map
+        // Weight the correlation by the user's rating (1-10)
+        // A 10/10 rating gives full confidence. A 1/10 rating gives 10% confidence.
+        const ratingWeight = Math.max(0.1, rating / 10);
+
         const vibeMapUpdates = notes.map(item => ({
             user_id: user.id,
             keyword: item.keyword.toLowerCase(),
             note_name: item.note.toLowerCase(),
-            correlation_score: item.confidence,
+            correlation_score: item.confidence * ratingWeight,
         }));
 
         const { error: vibeError } = await supabase

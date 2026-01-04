@@ -25,6 +25,7 @@ create table user_collection (
   fragrance_id uuid references fragrances(id) on delete cascade not null,
   user_description text,
   user_vibe_tags text[],
+  rating integer check (rating >= 1 and rating <= 10), -- 1-10 scale
   created_at timestamp with time zone default timezone('utc'::text, now()) not null,
   unique(user_id, fragrance_id)
 );

@@ -110,3 +110,25 @@ export async function saveFragranceToCollection(
         return { success: false, error: error.message || 'Failed to save to collection' };
     }
 }
+
+export async function deleteFromCollection(collectionId: string) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { success: false, error: 'Unauthorized' };
+
+    try {
+        const { error } = await supabase
+            .from('user_collection')
+            .delete()
+            .eq('id', collectionId)
+            .eq('user_id', user.id); // Extra safety check
+
+        if (error) throw error;
+
+        revalidatePath('/dashboard');
+        return { success: true };
+    } catch (error: any) {
+        console.error('Delete error:', error);
+        return { success: false, error: 'Failed to remove item.' };
+    }
+}

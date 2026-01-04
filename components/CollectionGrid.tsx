@@ -3,6 +3,7 @@
 import { createClient } from '@/lib/supabase/client';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { DeleteButton } from './DeleteButton';
 
 interface CollectionItem {
     id: string;
@@ -71,8 +72,8 @@ export function CollectionGrid() {
                     transition={{ delay: idx * 0.1 }}
                     className="glass-card hover:bg-white/5 transition-colors group relative overflow-hidden"
                 >
-                    <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                        {/* Future: Edit/Delete buttons */}
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                        <DeleteButton collectionId={item.id} fragranceName={item.fragrances.name} />
                     </div>
 
                     <div className="mb-4">

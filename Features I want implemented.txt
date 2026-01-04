@@ -1,0 +1,20 @@
+Features I want implemented
+
+- Option to remove from collection, just a simple minimal trash icon or something
+- When it recommends a fragrance, it usually recommends 3, I want the option to be able to click on any and be able to say, I own this, and it runs the same prompt of describe the vibe again and stuff and adds to the database
+- When adding a fragrance, add a rating of using a scale, rating or whatever and use that rating as a correlation score or whatever to basically factor in when recommending a fragrance in the future
+
+
+UI & Website Updates
+
+- add favicon
+- add proper sign on page with forgot password, add google sign in auth integration
+- make it more personalized beyond a shitty vibecoded ai site with shit gradients
+
+Research
+
+- Look for a better fragrance API / database so that you can add image to the search, look to see if you can use autocomplete instead of having to call a literal ai model to look up notes. Ideally, the ai should just be used to parse through the user's collection and recommend something based off that, and if the user's collection is sparse or doesn't have the notes / keyword match(es), then the AI can use search
+
+(Trapezoid43!) (test account pass)
+
+Deploy it eventually !~! :)

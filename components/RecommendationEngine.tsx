@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { getRecommendations } from '@/app/actions/recommend';
 import { Search, Sparkles, Loader2, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { QuickAddButton } from './QuickAddButton';
 
 export function RecommendationEngine() {
     const [query, setQuery] = useState('');
@@ -91,12 +92,20 @@ export function RecommendationEngine() {
 
                                 <p className="text-sm text-muted-foreground flex-1">"{item.reason}"</p>
 
-                                <div className="flex flex-wrap gap-2 pt-2">
+                                <div className="flex flex-wrap gap-2 pt-2 pb-4">
                                     {item.key_notes.map((note: string, i: number) => (
                                         <span key={i} className="text-[10px] uppercase tracking-wider bg-white/5 border border-white/5 rounded px-2 py-1 text-white/60">
                                             {note}
                                         </span>
                                     ))}
+                                </div>
+
+                                <div className="pt-4 border-t border-white/5 mt-auto flex justify-end">
+                                    <QuickAddButton
+                                        fragranceName={item.name}
+                                        description={query} // Pass the "vibe" search query as the description
+                                        knownNotes={item.key_notes}
+                                    />
                                 </div>
                             </div>
                         </motion.div>

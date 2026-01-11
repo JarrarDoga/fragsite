@@ -25,9 +25,6 @@ export default function LoginPage() {
 
                 <div className="relative z-20 h-full flex flex-col justify-between p-12">
                     <div className="flex items-center gap-2">
-                        <div className="h-8 w-8 rounded-full bg-indigo-500/20 border border-indigo-500/50 flex items-center justify-center">
-                            <span className="text-indigo-400 font-bold">F</span>
-                        </div>
                         <span className="text-xl font-bold tracking-tight text-white">Fragrance Vibe Matcher</span>
                     </div>
 

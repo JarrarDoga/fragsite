@@ -1,22 +1,43 @@
+fragsite
 
-fragsite.vercel.app
+fragsite is a full-stack web application for managing personal fragrance collections and generating personalized recommendations based on user preferences. The system translates subjective user descriptions into structured, queryable data to support consistent storage, analysis, and recommendation logic.
 
-fragsite is a modern web application designed for fragrance enthusiasts to manage their collections and discover new scents through AI-powered note-keyword association analysis. Instead of relying solely on technical note lists, this platform allows users to describe fragrances in their own words, mapping subjective experiences to objective scent profiles.
+Rather than relying exclusively on predefined note lists, fragsite allows users to describe fragrances in natural language and uses AI-assisted text normalization to enrich and standardize that input for downstream use.
 
-# Key Features
-- **Personalized Collection Management**: Manage your fragrance library with a clean, intuitive interface that highlights your personal history and preferences.
-- **AI-Powered Analysis**: Leveraging advanced Large Language Models to interpret subjective user descriptions. For example, describing a scent as "a mysterious rainy forest" automatically maps it to objective notes like Oakmoss, Cedar, and Vetiver.
-- **Dynamic Rating & Correlation**: Rate fragrances on a scale of 1-10. These ratings serve as correlation scores that the recommendation are proposed on.
-- **Real-time Data Integration**: Built with Supabase for seamless, real-time synchronization of your collection and preferences across devices.
+Live Demo: https://fragsite.vercel.app
 
-# Tech Stack
+Core Features
 
-- **Core Framework**: [Next.js](https://nextjs.org/) (App Router, Turbopack)
-- **Backend & Database**: [Supabase](https://supabase.com/) (PostgreSQL, Auth, Real-time)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/) for premium, fluid UI transitions
-- **AI Layer**: [Vercel AI SDK](https://sdk.vercel.ai/) integrated with Google Gemini
-- **Iconography**: [Lucide React](https://lucide.dev/)
+Collection Management
+Create and manage a personal fragrance library with persistent user-specific data, including ownership tracking and preference history.
 
+AI-Assisted Text Normalization
+User descriptions are processed and mapped to standardized scent attributes, enabling subjective input to be stored and queried in a consistent format.
 
-The project follows a modern server-less architecture using Next.js Server Actions for secure database interactions and AI processing. The UI is built with a mobile-first approach, prioritizing high-end aesthetics and responsive design.
+Rating-Driven Recommendations
+Fragrances are rated on a 1–10 scale, with ratings used as weighted signals to influence future recommendations and correlation scoring.
+
+Secure Server-Side Data Operations
+Database writes, reads, and AI processing are handled via server actions to ensure secure, controlled access to user data.
+
+Real-Time Synchronization
+User collections and preferences are synchronized across sessions using a real-time backend.
+
+**Architecture Overview**
+
+fragsite follows a modern serverless architecture:
+Client components handle user interaction and presentation.
+Server actions encapsulate database operations and AI processing.
+Structured relational data is stored in PostgreSQL with user-scoped access controls.
+The system is deployed as a production application with continuous deployment.
+This approach cleanly separates concerns while maintaining a simple deployment model.
+
+**Tech Stack**
+
+Framework: Next.js (App Router, Server Actions)
+Database & Auth: Supabase (PostgreSQL, Authentication, Real-time)
+Styling: Tailwind CSS
+UI Animation: Framer Motion
+AI Integration: Vercel AI SDK with Google Gemini
+Icons: Lucide React
+Deployment: Vercel

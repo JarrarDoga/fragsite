@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { google } from '@ai-sdk/google';
 import { generateObject } from 'ai';
 import { z } from 'zod';
+import { rateLimit } from '@/lib/rate-limit';
 
 const RecommendationSchema = z.object({
     recommendations: z.array(z.object({
@@ -15,21 +16,21 @@ const RecommendationSchema = z.object({
     })),
 });
 
+const MAX_QUERY_LENGTH = 300;
+
 export async function getRecommendations(vibeQuery: string) {
-    console.log('getRecommendations called with:', vibeQuery);
     try {
         const supabase = await createClient();
 
-        // 1. Get User Context
-        const { data: { user }, error: authError } = await supabase.auth.getUser();
-        if (authError) console.error('Auth Error:', authError);
-        if (!user) {
-            console.error('User not found in session');
-            throw new Error('Unauthorized');
-        }
-        console.log('User found:', user.id);
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return { success: false, error: 'Unauthorized' };
 
-        // 2. Fetch User's Personal Vibe Map
+        const { allowed } = rateLimit(`recommend:${user.id}`, 10, 60_000);
+        if (!allowed) return { success: false, error: 'Too many requests. Please wait a moment.' };
+
+        const safeQuery = vibeQuery.slice(0, MAX_QUERY_LENGTH).trim();
+        if (!safeQuery) return { success: false, error: 'Please describe a vibe' };
+
         const { data: vibeMap } = await supabase
             .from('personal_vibe_map')
             .select('keyword, note_name, correlation_score')
@@ -37,7 +38,6 @@ export async function getRecommendations(vibeQuery: string) {
             .order('correlation_score', { ascending: false })
             .limit(50);
 
-        // 3. Fetch User's Existing Collection
         const { data: collection } = await supabase
             .from('user_collection')
             .select('fragrances(name)')
@@ -45,14 +45,12 @@ export async function getRecommendations(vibeQuery: string) {
 
         const ownedNames = collection?.map((c: any) => c.fragrances?.name).join(', ') || '';
 
-        // Format Vibe Map for AI Context
         const profileContext = vibeMap?.map((v: { keyword: string; note_name: string }) =>
             `"${v.keyword}" connects to "${v.note_name}"`
         ).join('\n') || 'No personal history yet.';
 
-        // 4. Generate Recommendations via Gemini
         const prompt = `
-    User Request: "${vibeQuery}"
+    User Request: "${safeQuery}"
 
     User's Personal "Vibe-to-Note" History (The AI has learned this about the user):
     ${profileContext}
@@ -76,6 +74,6 @@ export async function getRecommendations(vibeQuery: string) {
 
     } catch (error: any) {
         console.error('Recommendation error:', error);
-        return { success: false, error: error.message || 'Failed to generate recommendations' };
+        return { success: false, error: 'Failed to generate recommendations' };
     }
 }

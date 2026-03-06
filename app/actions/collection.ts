@@ -9,23 +9,36 @@ interface NoteMapping {
     confidence: number;
 }
 
+const MAX_NAME_LENGTH = 200;
+const MAX_DESCRIPTION_LENGTH = 500;
+
 export async function saveFragranceToCollection(
     fragranceName: string,
     description: string,
     notes: NoteMapping[],
-    rating: number = 10 // Default to 10 if not provided (e.g. quick add)
+    rating: number = 10
 ) {
     const supabase = await createClient();
 
-    // 1. Get User
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
         return { success: false, error: 'Unauthorized' };
     }
 
+    const safeName = fragranceName.slice(0, MAX_NAME_LENGTH).trim();
+    const safeDescription = description.slice(0, MAX_DESCRIPTION_LENGTH).trim();
+    const safeRating = Math.min(10, Math.max(1, Math.round(rating)));
+    const safeNotes = notes.slice(0, 20).map(n => ({
+        note: n.note.slice(0, 100),
+        keyword: n.keyword.slice(0, 100),
+        confidence: Math.min(1, Math.max(0, n.confidence)),
+    }));
+
+    if (!safeName) {
+        return { success: false, error: 'Fragrance name is required' };
+    }
+
     try {
-        // 1.5 Ensure Profile Exists (Lazy Creation)
-        // Since we didn't set up a trigger on signup, we do it here to avoid FK errors
         const { data: profile } = await supabase
             .from('profiles')
             .select('id')
@@ -33,86 +46,70 @@ export async function saveFragranceToCollection(
             .maybeSingle();
 
         if (!profile) {
-            console.log('Profile missing, creating one for:', user.id);
             const { error: profileError } = await supabase
                 .from('profiles')
                 .insert({ id: user.id, username: user.email?.split('@')[0] });
 
             if (profileError) {
-                console.error('Failed to create profile:', profileError);
                 throw new Error('Failed to initialize user profile');
             }
         }
 
-        // 2. Ensure Fragrance Exists
         let fragranceId: string;
 
-        // Check if exists (case-insensitive)
         const { data: existingFrag } = await supabase
             .from('fragrances')
             .select('id')
-            .ilike('name', fragranceName)
+            .ilike('name', safeName)
             .maybeSingle();
 
         if (existingFrag) {
             fragranceId = existingFrag.id;
         } else {
-            // Create new fragrance
             const { data: newFrag, error: fragError } = await supabase
                 .from('fragrances')
-                .insert({ name: fragranceName, brand: 'Unknown' }) // In future could use AI to guess brand
+                .insert({ name: safeName, brand: 'Unknown' })
                 .select('id')
                 .single();
 
             if (fragError) {
-                console.error('Fragrance creation error:', fragError);
                 throw new Error('Failed to create fragrance entry');
             }
             fragranceId = newFrag.id;
         }
 
-        // 3. Add to User Collection
         const { error: collectError } = await supabase
             .from('user_collection')
             .upsert({
                 user_id: user.id,
                 fragrance_id: fragranceId,
-                user_description: description,
-                user_vibe_tags: notes.map(n => n.keyword),
-                rating: rating
+                user_description: safeDescription,
+                user_vibe_tags: safeNotes.map(n => n.keyword),
+                rating: safeRating
             }, { onConflict: 'user_id, fragrance_id' });
 
         if (collectError) {
-            console.error('Collection insert error:', collectError);
-            throw new Error(`Collection error: ${collectError.message} - ${collectError.details}`);
+            throw new Error('Failed to save to collection');
         }
 
-        // 4. Update Personal Vibe Map
-        // Weight the correlation by the user's rating (1-10)
-        // A 10/10 rating gives full confidence. A 1/10 rating gives 10% confidence.
-        const ratingWeight = Math.max(0.1, rating / 10);
+        const ratingWeight = Math.max(0.1, safeRating / 10);
 
-        const vibeMapUpdates = notes.map(item => ({
+        const vibeMapUpdates = safeNotes.map(item => ({
             user_id: user.id,
             keyword: item.keyword.toLowerCase(),
             note_name: item.note.toLowerCase(),
             correlation_score: item.confidence * ratingWeight,
         }));
 
-        const { error: vibeError } = await supabase
+        await supabase
             .from('personal_vibe_map')
             .insert(vibeMapUpdates);
-
-        if (vibeError) {
-            console.error('Vibe map error:', vibeError);
-            // Don't fail the whole request just for this, but log it
-        }
 
         revalidatePath('/dashboard');
         return { success: true };
 
     } catch (error: any) {
-        console.error('Server Action Save Error:', error);
+        console.error('Save error:', error);
         return { success: false, error: error.message || 'Failed to save to collection' };
     }
 }
@@ -122,12 +119,16 @@ export async function deleteFromCollection(collectionId: string) {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { success: false, error: 'Unauthorized' };
 
+    if (!collectionId || typeof collectionId !== 'string') {
+        return { success: false, error: 'Invalid collection ID' };
+    }
+
     try {
         const { error } = await supabase
             .from('user_collection')
             .delete()
             .eq('id', collectionId)
-            .eq('user_id', user.id); // Extra safety check
+            .eq('user_id', user.id);
 
         if (error) throw error;
 

@@ -1,48 +1,127 @@
 import Link from "next/link";
+import { Sparkles, BarChart3, Layers } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-8 text-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/20 via-background to-background">
-      <div className="max-w-3xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-        <div className="space-y-4">
-          <h1 className="text-6xl font-bold tracking-tighter sm:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">
-            Scent & Vibe
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Subtle ambient glow */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gold/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gold/3 blur-[100px] rounded-full pointer-events-none" />
+
+      {/* Nav */}
+      <nav className="relative z-10 flex items-center justify-between px-8 md:px-16 py-6">
+        <span className="font-serif text-xl tracking-wide text-foreground">Scent & Vibe</span>
+        <Link
+          href="/login"
+          className="text-sm text-muted-foreground hover:text-gold transition-colors"
+        >
+          Sign In
+        </Link>
+      </nav>
+
+      {/* Hero - Left Aligned */}
+      <section className="relative z-10 px-8 md:px-16 pt-16 md:pt-28 pb-24 max-w-6xl">
+        <div className="space-y-8 max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold/20 bg-gold/5 text-gold text-xs tracking-widest uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+            AI-Powered Fragrance Curation
+          </div>
+
+          <h1 className="font-serif text-5xl md:text-7xl font-semibold tracking-tight text-foreground leading-[1.1]">
+            Your personal
+            <br />
+            <span className="gold-gradient">olfactory</span> archive.
           </h1>
-          <p className="text-xl text-muted-foreground sm:text-2xl max-w-[42rem] mx-auto">
-            Your personal fragrance database. Log your collection, define your vibes, and let AI discover your olfactory signature.
+
+          <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
+            Build your digital collection, define your vibes in your own words, and let AI map your taste to discover your next signature scent.
           </p>
-        </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
-            href="/login"
-            className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          >
-            Get Started
-          </Link>
-          <Link
-            href="/about"
-            className="inline-flex h-12 items-center justify-center rounded-lg border border-input bg-background/50 px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring glass"
-          >
-            Learn More
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 pt-2">
+            <Link
+              href="/login"
+              className="inline-flex h-12 items-center justify-center rounded-lg bg-gold px-8 text-sm font-medium text-background shadow transition-all hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              Get Started
+            </Link>
+            <Link
+              href="#features"
+              className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-transparent px-8 text-sm font-medium text-muted-foreground transition-all hover:border-gold/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              How It Works
+            </Link>
+          </div>
         </div>
+      </section>
 
-        <div className="pt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 text-left">
-          <div className="glass-card">
-            <h3 className="text-lg font-semibold mb-2 text-indigo-300">Log Your Scent</h3>
-            <p className="text-muted-foreground text-sm">Build your digital collection. Track what you own and what you want.</p>
+      {/* Bento Grid */}
+      <section id="features" className="relative z-10 px-8 md:px-16 pb-24 max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Large card */}
+          <div className="md:col-span-2 glass-card p-8 flex flex-col justify-between min-h-[240px]">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-10 w-10 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center">
+                <Sparkles className="h-5 w-5 text-gold" strokeWidth={1.5} />
+              </div>
+              <h3 className="font-serif text-xl text-foreground">Capture the Vibe</h3>
+            </div>
+            <p className="text-muted-foreground leading-relaxed max-w-md">
+              Describe how a fragrance makes you feel in your own words. Our AI maps your subjective impressions to specific olfactory notes, building a personal taste profile unique to you.
+            </p>
           </div>
-          <div className="glass-card">
-            <h3 className="text-lg font-semibold mb-2 text-purple-300">Define the Vibe</h3>
-            <p className="text-muted-foreground text-sm">Tag fragrances with your personal feelings. "Mysterious", "Clean", "Boss".</p>
+
+          {/* Small card */}
+          <div className="glass-card p-8 flex flex-col justify-between min-h-[240px]">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-10 w-10 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center">
+                <Layers className="h-5 w-5 text-gold" strokeWidth={1.5} />
+              </div>
+              <h3 className="font-serif text-xl text-foreground">Your Collection</h3>
+            </div>
+            <p className="text-muted-foreground leading-relaxed">
+              Every fragrance you own, rated and tagged with your personal vibe words. Search, sort, and rediscover your library.
+            </p>
           </div>
-          <div className="glass-card">
-            <h3 className="text-lg font-semibold mb-2 text-cyan-300">AI Analysis</h3>
-            <p className="text-muted-foreground text-sm">Our AI matches your vibes to specific notes to recommend your updated signature.</p>
+
+          {/* Small card */}
+          <div className="glass-card p-8 flex flex-col justify-between min-h-[240px]">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-10 w-10 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center">
+                <BarChart3 className="h-5 w-5 text-gold" strokeWidth={1.5} />
+              </div>
+              <h3 className="font-serif text-xl text-foreground">Smart Matching</h3>
+            </div>
+            <p className="text-muted-foreground leading-relaxed">
+              Your ratings train a personal vibe-to-note map. Higher rated fragrances influence future recommendations more heavily.
+            </p>
+          </div>
+
+          {/* Wide card */}
+          <div className="md:col-span-2 glass-card p-8 flex flex-col justify-between min-h-[240px]">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-10 w-10 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center">
+                <svg className="h-5 w-5 text-gold" strokeWidth={1.5} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <h3 className="font-serif text-xl text-foreground">AI Recommendations</h3>
+            </div>
+            <p className="text-muted-foreground leading-relaxed max-w-md">
+              Tell us a mood, an occasion, or a feeling. Our AI cross-references your personal taste profile with its fragrance knowledge to surface your perfect match.
+            </p>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative z-10 px-8 md:px-16 py-8 border-t border-border">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <span className="font-serif text-foreground/60">Scent & Vibe</span>
+          <span>&copy; 2026</span>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -14,6 +14,12 @@ const config: Config = {
                 border: "hsl(var(--border))",
                 input: "hsl(var(--input))",
                 ring: "hsl(var(--ring))",
+                gold: {
+                    DEFAULT: "#C5A059",
+                    light: "#E8D5A3",
+                    dark: "#9A7B3F",
+                    muted: "rgba(197, 160, 89, 0.2)",
+                },
                 primary: {
                     DEFAULT: "hsl(var(--primary))",
                     foreground: "hsl(var(--primary-foreground))",
@@ -34,6 +40,9 @@ const config: Config = {
                     DEFAULT: "hsl(var(--card))",
                     foreground: "hsl(var(--card-foreground))",
                 },
+            },
+            fontFamily: {
+                serif: ["var(--font-serif)", "Georgia", "serif"],
             },
             borderRadius: {
                 lg: "var(--radius)",

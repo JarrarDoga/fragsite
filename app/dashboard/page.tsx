@@ -6,6 +6,7 @@ import { RecommendationEngine } from '@/components/RecommendationEngine';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { LogOut } from 'lucide-react';
 
 export default function Dashboard() {
     const [user, setUser] = useState<any>(null);
@@ -27,13 +28,12 @@ export default function Dashboard() {
     if (!user) return null;
 
     return (
-        <div className="min-h-screen p-8 bg-background relative overflow-hidden">
-            {/* Background Decor */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-indigo-900/20 blur-3xl rounded-full -z-10 pointer-events-none" />
+        <div className="min-h-screen bg-background relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-gold/3 blur-[120px] rounded-full pointer-events-none" />
 
-            <div className="max-w-6xl mx-auto space-y-12">
-                <header className="flex justify-between items-center border-b border-white/10 pb-6">
-                    <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">
+            <div className="max-w-6xl mx-auto px-8 py-8 space-y-12">
+                <header className="flex justify-between items-center border-b border-border pb-6">
+                    <h1 className="font-serif text-3xl text-foreground">
                         Your Collection
                     </h1>
                     <button
@@ -41,8 +41,9 @@ export default function Dashboard() {
                             await supabase.auth.signOut();
                             router.push('/');
                         }}
-                        className="text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2 hover:bg-white/5 rounded-lg"
+                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2 hover:bg-white/5 rounded-lg"
                     >
+                        <LogOut className="h-4 w-4" strokeWidth={1.5} />
                         Sign Out
                     </button>
                 </header>
@@ -51,10 +52,7 @@ export default function Dashboard() {
 
                 <div className="pt-8 space-y-12">
                     <RecommendationEngine />
-
-                    <div>
-                        <CollectionGrid />
-                    </div>
+                    <CollectionGrid />
                 </div>
             </div>
         </div>

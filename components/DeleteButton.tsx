@@ -35,13 +35,12 @@ export function DeleteButton({ collectionId, fragranceName }: { collectionId: st
                 className="p-2 bg-red-500/10 hover:bg-red-500/30 text-red-400 rounded-full transition-colors"
                 title="Remove from collection"
             >
-                <Trash2 className="h-4 w-4" />
+                <Trash2 className="h-4 w-4" strokeWidth={1.5} />
             </button>
 
             {mounted && isOpen && createPortal(
                 <AnimatePresence>
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                        {/* Backdrop */}
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
@@ -50,7 +49,6 @@ export function DeleteButton({ collectionId, fragranceName }: { collectionId: st
                             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
                         />
 
-                        {/* Modal */}
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -59,27 +57,27 @@ export function DeleteButton({ collectionId, fragranceName }: { collectionId: st
                         >
                             <button
                                 onClick={() => setIsOpen(false)}
-                                className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
+                                className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
                             >
-                                <X className="h-5 w-5" />
+                                <X className="h-5 w-5" strokeWidth={1.5} />
                             </button>
 
                             <div className="flex flex-col items-center text-center space-y-4">
                                 <div className="h-12 w-12 rounded-full bg-red-500/20 flex items-center justify-center text-red-500">
-                                    <AlertTriangle className="h-6 w-6" />
+                                    <AlertTriangle className="h-6 w-6" strokeWidth={1.5} />
                                 </div>
 
                                 <div className="space-y-2">
-                                    <h3 className="text-xl font-semibold text-white">Remove Fragrance?</h3>
+                                    <h3 className="font-serif text-xl text-foreground">Remove Fragrance?</h3>
                                     <p className="text-muted-foreground">
-                                        Are you sure you want to remove <span className="text-white font-medium">"{fragranceName}"</span> from your collection? This action cannot be undone.
+                                        Are you sure you want to remove <span className="text-foreground font-medium">&ldquo;{fragranceName}&rdquo;</span> from your collection? This action cannot be undone.
                                     </p>
                                 </div>
 
                                 <div className="flex items-center gap-3 w-full pt-4">
                                     <button
                                         onClick={() => setIsOpen(false)}
-                                        className="flex-1 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-colors font-medium border border-white/10"
+                                        className="flex-1 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-foreground transition-colors font-medium border border-border"
                                         disabled={isDeleting}
                                     >
                                         Cancel
